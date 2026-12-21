@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027년 필사적으로</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📖%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Gmarket Sans";src:url(fonts/GmarketSansMedium.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+:root{
+  --paper:#f2f4ef; --ink:#1d2733; --muted:#5d6a74; --grid:#79a896; --rule:#cfd8d0; --chip:#e4eae3; --card:#fbfcfa;
+  --novel:#b24a62; --essay:#a67c1c; --lib:#3b6ea5; --err:#b3261e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#141a1f; --ink:#e6ebe7; --muted:#9aa6a0; --grid:#5f8f7d; --rule:#2c363d; --chip:#222c32; --card:#1a2227;
+    --novel:#e08aa0; --essay:#d9b34f; --lib:#7fb0e3; --err:#f2a29c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#141a1f; --ink:#e6ebe7; --muted:#9aa6a0; --grid:#5f8f7d; --rule:#2c363d; --chip:#222c32; --card:#1a2227;
+  --novel:#e08aa0; --essay:#d9b34f; --lib:#7fb0e3; --err:#f2a29c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Gmarket Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-synthesis:none;line-height:1.6;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+button,input,textarea{font:inherit;color:inherit}
+main{max-width:860px;margin:0 auto;padding:3rem 1.25rem 4rem}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lib);outline-offset:2px}
+[hidden]{display:none!important}
+
+.manuscript{display:flex;margin:0 0 1.5rem;--c:min(7.6vw,3.8rem);width:max-content;max-width:100%}
+.manuscript span{width:var(--c);height:calc(var(--c)*1.1);display:flex;align-items:center;justify-content:center;border:1px solid var(--grid);margin-left:-1px;font-size:calc(var(--c)*.62);line-height:1;position:relative}
+.manuscript span::before,.manuscript span::after{content:"";position:absolute;background:var(--grid);opacity:.25}
+.manuscript span::before{left:0;right:0;top:50%;height:1px}
+.manuscript span::after{top:0;bottom:0;left:50%;width:1px}
+.manuscript b{position:relative;z-index:1;font-weight:inherit}
+h1{margin:0}
+.lead{font-size:1.15rem;margin:0 0 .4rem}
+.sub{margin:0;color:var(--muted)}
+
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:2.5rem 0 .5rem;padding-bottom:1rem;border-bottom:2px solid var(--ink)}
+.bar button{background:var(--chip);border:1px solid transparent;border-radius:999px;padding:.3rem .95rem;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.count{margin-left:auto;color:var(--muted);font-size:.95rem}
+
+section h2{font-size:1.5rem;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;font-weight:inherit}
+section h2 small{font-size:.95rem;color:var(--muted)}
+section.part{margin-top:2.75rem}
+ol{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid var(--rule)}
+li{border-bottom:1px solid var(--rule)}
+li a{display:grid;grid-template-columns:3.2rem 1fr 6.5rem 6.5rem;gap:.25rem 1rem;align-items:center;padding:.9rem .4rem;text-decoration:none}
+li a:hover{background:var(--chip)}
+.no{width:2.6rem;height:2.6rem;border:1px solid var(--grid);display:flex;align-items:center;justify-content:center;font-size:.95rem;overflow:hidden}
+.no img{width:100%;height:100%;object-fit:cover;display:block}
+.no.has{height:3.9rem}
+.t{font-size:1.05rem;line-height:1.4}
+.t span{display:block;font-size:.9rem;color:var(--muted);margin-top:.1rem}
+.g{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem}
+.g::before{content:"";width:.6rem;height:.6rem;background:currentColor}
+.g.novel{color:var(--novel)} .g.essay{color:var(--essay)} .g.lib{color:var(--lib)}
+.g i{font-style:normal;color:var(--ink)}
+.d{color:var(--muted);font-size:.88rem;text-align:right;line-height:1.5}
+.empty{margin:1.5rem 0 0;color:var(--muted)}
+
+ol.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1.75rem 1.25rem;border-top:0;margin-top:1.25rem}
+ol.grid li{border:0}
+ol.grid li a{display:block;padding:0}
+ol.grid li a:hover{background:none}
+ol.grid li a:hover .cv{border-color:var(--ink)}
+.cv{aspect-ratio:3/4.5;border:1px solid var(--grid);background:var(--card);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:.7rem}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.cv .ph{font-size:2.4rem;color:var(--grid)}
+ol.grid .g{margin-top:.5rem}
+ol.grid .d{text-align:left;margin-top:.15rem}
+
+.tools{margin-top:2rem}
+.btn{background:var(--chip);border:1px solid transparent;border-radius:999px;padding:.3rem .9rem;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{color:var(--muted);font-size:.85rem;margin:.4rem 0 0}
+
+.back{display:inline-block;margin-bottom:1.5rem;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink)}
+.head{display:grid;grid-template-columns:11rem 1fr;gap:1.75rem;align-items:start}
+.cover{aspect-ratio:3/4.5;border:1px solid var(--grid);display:flex;align-items:center;justify-content:center;background:var(--card);overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .ph{font-size:3.4rem;color:var(--grid)}
+.info h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.25;font-weight:inherit}
+.info .bk{color:var(--muted);margin:0 0 .5rem}
+.info .au{margin:.6rem 0 .5rem;font-size:1.05rem}
+.info .meta{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;align-items:center;color:var(--muted);font-size:.92rem}
+.notice{margin:1.5rem 0 0;padding:.7rem .9rem;border:1px solid var(--rule);background:var(--card);color:var(--muted);font-size:.9rem}
+.reviews{margin-top:2.5rem}
+.reviews h2{padding-bottom:.9rem;border-bottom:2px solid var(--ink)}
+.rv{display:grid;grid-template-columns:5rem 1fr;gap:.5rem 1rem;padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.who{display:flex;align-items:center;justify-content:center;height:2.6rem;border:1px solid var(--grid);font-size:1rem}
+.body p{margin:0;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.body .none{color:var(--muted)}
+.body .when{display:block;margin-top:.35rem;color:var(--muted);font-size:.82rem}
+.acts{margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.ed textarea{width:100%;min-height:4.5rem;resize:vertical;padding:.6rem .7rem;background:var(--card);border:1px solid var(--grid);border-radius:0;line-height:1.6}
+.ed .cnt{color:var(--muted);font-size:.82rem;margin-left:auto}
+.err{color:var(--err);font-size:.88rem;margin:.5rem 0 0}
+
+@media (max-width:640px){
+  main{padding-top:2rem}
+  li a{grid-template-columns:2.6rem 1fr;gap:.2rem .85rem;padding:.9rem 0}
+  .no{width:2.4rem;height:2.4rem;grid-row:1 / span 3}
+  .no.has{height:3.6rem}
+  .g,.d{grid-column:2;text-align:left}
+  .count{margin-left:0;width:100%}
+  .head{grid-template-columns:8.5rem 1fr;gap:1rem}
+  .cover .ph{font-size:2.6rem}
+  .rv{grid-template-columns:1fr}
+  .who{width:5rem}
+}
+@media (max-width:420px){.head{grid-template-columns:1fr}.cover{max-width:11rem}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+/* ===== Supabase 설정 (공개용 Publishable Key만 사용합니다) ===== */
+var SUPABASE_URL="https://rkehjwscqdggbvdmhsoy.supabase.co";
+var SUPABASE_KEY="sb_publishable_5dOAhf3Emw5xpHnEqNoW_w_HJY-k6_v";
+var TABLE="reviews";
+
+var MEM=["청조","영화","보영","정연"];
+/* [번호, 제목, 저자, 분야, 모임 날짜(YYYY-MM-DD, 없으면 빈 문자열)] */
+var BOOKS=[
+ [1,"트렌드 코리아 2027","김난도 외","교양·사회","2027-03-05"],
+ [2,"새의 선물","은희경","소설",""],
+ [3,"아몬드","손원평","소설",""],
+ [4,"맡겨진 소녀","클레어 키건","소설",""],
+ [5,"알로하, 나의 엄마들","이금이","소설",""],
+ [6,"여행의 이유","김영하","에세이",""],
+ [7,"우리가 빛의 속도로 갈 수 없다면","김초엽","소설",""],
+ [8,"여덟 단어","박웅현","교양·인문",""],
+ [9,"아가미","구병모","소설",""],
+ [10,"프로젝트 헤일메리","앤디 위어","소설",""],
+ [11,"모리와 함께한 화요일","미치 앨봄","에세이",""],
+ [12,"대온실 수리 보고서","김금희","소설",""],
+ [13,"뜨개는 우리를 들뜨게 하지","바나","에세이",""],
+ [14,"나는 소망한다 내게 금지된 것을","양귀자","소설",""],
+ [15,"방구석 미술관 2","조원재","교양·미술",""],
+ [16,"단 한 사람","최진영","소설",""],
+ [17,"슬픔을 공부하는 슬픔","신형철","에세이",""],
+ [18,"먼저 온 미래","장강명","교양·사회",""],
+ [19,"남한산성","김훈","소설",""],
+ [20,"엄마를 부탁해","신경숙","소설",""]
+].map(function(b){return {no:b[0],title:b[1],author:b[2],genre:b[3],date:b[4]}});
+
+var sb=null;
+try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){sb=null}
+
+var rev={};          // rev[책 제목][멤버]={text,at}
+var state="loading"; // loading | ok | error
+var filter="all", view="grid", curNo=0, editing=null, cards={};
+var app=document.getElementById("app");
+
+function pad(n){return n<10?"0"+n:""+n}
+function cls(g){return g==="소설"?"novel":g==="에세이"?"essay":"lib"}
+function el(tag,c,txt){var e=document.createElement(tag);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function byNo(no){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].no===no)return BOOKS[i];return null}
+function coverSrc(b){return "covers/b"+pad(b.no)+".png"}
+function revCount(t){var r=rev[t]||{},n=0;MEM.forEach(function(m){if(r[m])n++});return n}
+function genreEl(g){var d=el("div","g "+cls(g));d.appendChild(el("i",null,g));return d}
+function fmt(ms){var d=new Date(ms);return (d.getMonth()+1)+"월 "+d.getDate()+"일"}
+function ymd(ms){var d=new Date(ms);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function dateParts(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return {y:+m[1],m:+m[2],d:+m[3],w:"일월화수목금토".charAt(d.getDay())}}
+function dateLong(s){var p=dateParts(s);return p?p.y+"년 "+p.m+"월 "+p.d+"일 ("+p.w+")":""}
+function dateShort(s){var p=dateParts(s);return p?p.m+"월 "+p.d+"일 ("+p.w+")":""}
+function coverImg(b,alt,ph){
+  var im=el("img");im.src=coverSrc(b);im.alt=alt||"";im.loading="lazy";
+  im.addEventListener("error",function(){var p=im.parentNode;if(!p)return;p.className=p.className.replace(" has","");p.textContent="";p.appendChild(el("div","ph",ph))});
+  return im;
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  curNo=0;cards={};editing=null;
+  app.textContent="";
+  var n1=BOOKS.filter(function(b){return b.no<=11}).length,n2=BOOKS.length-n1;
+  var h1=el("h1");h1.setAttribute("aria-label","2027년 필사적으로");
+  var ms=el("div","manuscript");ms.setAttribute("aria-hidden","true");
+  "2027년 필사적으로".split("").forEach(function(c){var s=el("span");if(c!==" ")s.appendChild(el("b",null,c));ms.appendChild(s)});
+  h1.appendChild(ms);app.appendChild(h1);
+  app.appendChild(el("p","lead","함께 읽고, 나누고, 기록하는 한 해"));
+  app.appendChild(el("p","sub","상반기 "+n1+"권, 하반기 "+n2+"권으로 총 "+BOOKS.length+"권을 읽습니다. 책을 누르면 멤버별 한줄 감상평을 볼 수 있어요."));
+
+  var bar=el("div","bar");bar.setAttribute("role","group");bar.setAttribute("aria-label","분야 필터");
+  [["all","전체"],["소설","소설"],["에세이","에세이"],["교양","교양"]].forEach(function(f){
+    var b=el("button",null,f[1]);b.type="button";b.setAttribute("aria-pressed",String(filter===f[0]));
+    b.addEventListener("click",function(){filter=f[0];renderHome()});bar.appendChild(b)});
+  var cnt=el("span","count");cnt.setAttribute("aria-live","polite");bar.appendChild(cnt);
+  [["grid","블록"],["list","목록"]].forEach(function(v){
+    var b=el("button",null,v[1]);b.type="button";b.setAttribute("aria-pressed",String(view===v[0]));
+    b.addEventListener("click",function(){view=v[0];renderHome()});bar.appendChild(b)});
+  app.appendChild(bar);
+
+  var shown=0;
+  [["상반기",0],["하반기",1]].forEach(function(p){
+    var items=BOOKS.filter(function(b){return (b.no<=11?0:1)===p[1]});
+    var sec=el("section","part"),h2=el("h2",null,p[0]);
+    if(items.length)h2.appendChild(el("small",null,"BOOK #"+pad(items[0].no)+"부터 #"+pad(items[items.length-1].no)+"까지"));
+    sec.appendChild(h2);
+    var ol=el("ol",view==="grid"?"grid":""),n=0;
+    items.forEach(function(b){
+      if(filter!=="all"&&b.genre.split("·")[0]!==filter)return;
+      n++;var li=el("li"),a=el("a");a.href="#book-"+pad(b.no);
+      var meta=function(){
+        var d=el("div","d");d.appendChild(el("div",null,"감상평 "+revCount(b.title)+"/4"));d.appendChild(el("div",null,dateShort(b.date)||"날짜 미정"));return d};
+      if(view==="grid"){
+        var cv=el("div","cv");cv.appendChild(coverImg(b,"",pad(b.no)));a.appendChild(cv);
+        var gt=el("div","t",b.title);gt.appendChild(el("span",null,b.author));a.appendChild(gt);
+        a.appendChild(genreEl(b.genre));a.appendChild(meta());
+      }else{
+        var no=el("div","no has");no.appendChild(coverImg(b,"",pad(b.no)));a.appendChild(no);
+        var t=el("div","t",b.title);t.appendChild(el("span",null,b.author));a.appendChild(t);
+        a.appendChild(genreEl(b.genre));a.appendChild(meta());
+      }
+      li.appendChild(a);ol.appendChild(li);
+    });
+    shown+=n;sec.appendChild(ol);
+    if(!n)sec.appendChild(el("p","empty","이 분야의 책이 "+p[0]+"에는 없습니다."));
+    app.appendChild(sec);
+  });
+  cnt.textContent=shown+"권";
+
+  var tools=el("div","tools"),xb=el("button","btn","엑셀 파일로 저장");xb.type="button";
+  var xs=el("span","hint");xs.style.marginLeft=".6rem";
+  xb.addEventListener("click",function(){exportXlsx(xs)});
+  tools.appendChild(xb);tools.appendChild(xs);app.appendChild(tools);
+}
+
+/* ---------- detail ---------- */
+function renderDetail(b){
+  curNo=b.no;cards={};editing=null;
+  app.textContent="";
+  var back=el("a","back","← 목록으로");back.href="#";app.appendChild(back);
+  var head=el("div","head"),left=el("div"),cover=el("div","cover");
+  cover.appendChild(coverImg(b,b.title+" 표지",b.title.charAt(0)));left.appendChild(cover);head.appendChild(left);
+  var info=el("div","info");
+  info.appendChild(el("p","bk","BOOK #"+pad(b.no)));
+  info.appendChild(el("h1",null,b.title));
+  info.appendChild(el("p","au",b.author));
+  var meta=el("div","meta");meta.appendChild(genreEl(b.genre));meta.appendChild(el("span",null,"독서모임 "+(dateLong(b.date)||"날짜 미정")));info.appendChild(meta);
+  head.appendChild(info);app.appendChild(head);
+
+  var note=el("p","notice");note.id="note";note.hidden=true;app.appendChild(note);
+
+  var rv=el("section","reviews");rv.appendChild(el("h2","","멤버별 한줄 감상평"));
+  MEM.forEach(function(m){
+    var row=el("div","rv");row.appendChild(el("div","who",m));
+    var body=el("div","body");row.appendChild(body);
+    cards[m]={body:body};rv.appendChild(row);fillCard(b,m);
+  });
+  app.appendChild(rv);
+  updateNote();
+  window.scrollTo(0,0);
+}
+function updateNote(){
+  var n=document.getElementById("note");if(!n)return;
+  if(state==="error"){n.hidden=false;n.textContent="감상평을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요."}
+  else if(state==="loading"){n.hidden=false;n.textContent="감상평을 불러오는 중이에요."}
+  else n.hidden=true;
+}
+function fillCard(b,m){
+  var c=cards[m];if(!c||editing===m)return;
+  var body=c.body;body.textContent="";
+  var r=(rev[b.title]||{})[m];
+  if(r){body.appendChild(el("p",null,r.text));body.appendChild(el("span","when",fmt(r.at)))}
+  else body.appendChild(el("p","none","아직 감상평이 없어요."));
+  if(sb&&state!=="error"){
+    var acts=el("div","acts");
+    var btn=el("button","btn",r?"다시 쓰기":"감상평 쓰기");btn.type="button";
+    btn.addEventListener("click",function(){openEditor(b,m)});
+    acts.appendChild(btn);body.appendChild(acts);
+  }
+}
+function openEditor(b,m){
+  if(editing&&editing!==m){var p=editing;editing=null;fillCard(b,p)}
+  editing=m;
+  var body=cards[m].body,r=(rev[b.title]||{})[m];
+  body.textContent="";
+  var ed=el("div","ed");
+  var ta=el("textarea");ta.maxLength=100;ta.rows=3;ta.value=r?r.text:"";
+  ta.setAttribute("aria-label",m+"의 한줄 감상평");ta.placeholder="한 줄로 남겨 주세요 (100자까지)";
+  ed.appendChild(ta);
+  var acts=el("div","acts");
+  var save=el("button","btn pri","저장");save.type="button";
+  var cancel=el("button","btn","취소");cancel.type="button";
+  var cnt=el("span","cnt",ta.value.length+"/100");
+  acts.appendChild(save);acts.appendChild(cancel);acts.appendChild(cnt);ed.appendChild(acts);
+  var err=el("p","err");err.hidden=true;ed.appendChild(err);
+  body.appendChild(ed);ta.focus();
+  ta.addEventListener("input",function(){cnt.textContent=ta.value.length+"/100"});
+  cancel.addEventListener("click",function(){editing=null;fillCard(b,m)});
+  save.addEventListener("click",function(){
+    var t=ta.value.trim();
+    if(!t){err.hidden=false;err.textContent="감상평을 한 줄 적어 주세요.";return}
+    save.disabled=true;err.hidden=true;
+    sb.from(TABLE).insert({book_title:b.title,member:m,review_text:t}).select().then(function(res){
+      if(res.error){save.disabled=false;err.hidden=false;err.textContent="저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.";return}
+      var row=(res.data&&res.data[0])||{book_title:b.title,member:m,review_text:t,created_at:new Date().toISOString()};
+      applyRow(row);editing=null;fillCard(b,m);
+    },function(){save.disabled=false;err.hidden=false;err.textContent="저장하지 못했어요. 인터넷 연결을 확인해 주세요."});
+  });
+}
+
+/* ---------- Supabase data ---------- */
+function applyRow(r){
+  if(!r||typeof r.book_title!=="string"||MEM.indexOf(r.member)<0||typeof r.review_text!=="string")return;
+  var at=r.created_at?new Date(r.created_at).getTime():Date.now();
+  var slot=rev[r.book_title]=rev[r.book_title]||{};
+  if(!slot[r.member]||slot[r.member].at<=at)slot[r.member]={text:r.review_text,at:at};
+}
+function refresh(){
+  var b=curNo&&byNo(curNo);
+  if(b){MEM.forEach(function(m){fillCard(b,m)});updateNote()}
+  else if(!curNo){var y=window.scrollY;renderHome();window.scrollTo(0,y)}
+}
+function loadAll(){
+  if(!sb){state="error";refresh();return}
+  sb.from(TABLE).select("book_title,member,review_text,created_at").order("created_at",{ascending:false}).limit(1000).then(function(res){
+    if(res.error){state="error";refresh();return}
+    var next={};
+    (res.data||[]).forEach(function(r){ // 최신순이므로 처음 나온 글이 최신
+      var s=next[r.book_title]=next[r.book_title]||{};
+      if(MEM.indexOf(r.member)>=0&&!s[r.member])s[r.member]={text:r.review_text,at:new Date(r.created_at).getTime()};
+    });
+    rev=next;state="ok";refresh();
+  },function(){state="error";refresh()});
+}
+function listen(){
+  if(!sb)return;
+  sb.channel("reviews-live")
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:TABLE},function(p){applyRow(p.new);state="ok";refresh()})
+    .subscribe(function(s){if(s==="SUBSCRIBED")loadAll()});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)loadAll()});
+}
+
+/* ---------- excel ---------- */
+function exportXlsx(st){
+  if(typeof XLSX==="undefined"){st.textContent="엑셀 도구를 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.";return}
+  var rows=[["번호","제목","저자","분야","구분","독서모임 날짜"].concat(MEM)];
+  var det=[["번호","제목","멤버","감상평","작성일"]];
+  BOOKS.forEach(function(b){
+    var r=rev[b.title]||{};
+    rows.push([b.no,b.title,b.author,b.genre,b.no<=11?"상반기":"하반기",dateLong(b.date)].concat(MEM.map(function(m){return r[m]?r[m].text:""})));
+    MEM.forEach(function(m){if(r[m])det.push([b.no,b.title,m,r[m].text,ymd(r[m].at)])});
+  });
+  try{
+    var wb=XLSX.utils.book_new();
+    var w1=XLSX.utils.aoa_to_sheet(rows);
+    w1["!cols"]=[{wch:6},{wch:32},{wch:14},{wch:12},{wch:8},{wch:22}].concat(MEM.map(function(){return {wch:40}}));
+    var w2=XLSX.utils.aoa_to_sheet(det);
+    w2["!cols"]=[{wch:6},{wch:32},{wch:8},{wch:60},{wch:12}];
+    XLSX.utils.book_append_sheet(wb,w1,"도서와 감상평");
+    XLSX.utils.book_append_sheet(wb,w2,"감상평 상세");
+    XLSX.writeFile(wb,"2027년_필사적으로_독서모임.xlsx");
+    st.textContent="저장했어요.";
+  }catch(e){st.textContent="엑셀 파일을 만들지 못했어요."}
+}
+
+/* ---------- routing ---------- */
+function route(){
+  var m=/^#book-(\d{2})$/.exec(location.hash||"");
+  var b=m?byNo(parseInt(m[1],10)):null;
+  if(b)renderDetail(b);else renderHome();
+}
+window.addEventListener("hashchange",route);
+route();
+listen();
+loadAll();
+</script>
+</body>
+</html>
