@@ -169,7 +169,7 @@ function pad(n){return n<10?"0"+n:""+n}
 function cls(g){return g==="소설"?"novel":g==="에세이"?"essay":"lib"}
 function el(tag,c,txt){var e=document.createElement(tag);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 function byNo(no){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].no===no)return BOOKS[i];return null}
-function coverSrc(b){return "covers/b"+pad(b.no)+".png"}
+function coverSrc(b){return "b"+pad(b.no)+".png"}
 function revCount(t){var r=rev[t]||{},n=0;MEM.forEach(function(m){if(r[m])n++});return n}
 function genreEl(g){var d=el("div","g "+cls(g));d.appendChild(el("i",null,g));return d}
 function fmt(ms){var d=new Date(ms);return (d.getMonth()+1)+"월 "+d.getDate()+"일"}
